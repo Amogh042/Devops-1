@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Day Finder</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Poppins", sans-serif;
+        }
+
+        body {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+        }
+
+        .glass {
+            width: 320px;
+            padding: 30px;
+            border-radius: 16px;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            text-align: center;
+            color: #fff;
+        }
+
+        .glass h1 {
+            margin-bottom: 20px;
+            font-size: 22px;
+        }
+
+        input[type="date"] {
+            width: 100%;
+            padding: 10px;
+            border-radius: 8px;
+            border: none;
+            outline: none;
+            margin-bottom: 15px;
+            font-size: 16px;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            border-radius: 8px;
+            border: none;
+            background: rgba(255, 255, 255, 0.3);
+            color: #fff;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: rgba(255, 255, 255, 0.45);
+        }
+
+        .result {
+            margin-top: 20px;
+            font-size: 18px;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="glass">
+        <h1>Find the Day</h1>
+
+        <input type="date" id="dateInput">
+        <button onclick="findDay()">Get Day</button>
+
+        <div class="result" id="result"></div>
+    </div>
+
+    <script>
+        function findDay() {
+            const dateValue = document.getElementById("dateInput").value;
+            const result = document.getElementById("result");
+
+            if (!dateValue) {
+                result.innerText = "Please select a date";
+                return;
+            }
+
+            const date = new Date(dateValue);
+            const days = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+            const dayName = days[date.getDay()];
+
+            result.innerText = "Day: " + dayName;
+        }
+    </script>
+
+</body>
+</html>
